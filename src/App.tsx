@@ -148,7 +148,7 @@ export default function App() {
     onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDraggingFiles(false) }}
     onDrop={event => { if (event.dataTransfer.files.length) { event.preventDefault(); setDraggingFiles(false); addFiles(event.dataTransfer.files) } }}>
     <header className="topbar"><div className="topbar-inner">
-      <a className="brand" href="/" aria-label={t('home')}><img className="brand-icon" src={logo} alt="" /><span>NoLove<span className="brand-pdf">PDF</span></span></a>
+      <a className="brand" href={import.meta.env.BASE_URL} aria-label={t('home')}><img className="brand-icon" src={logo} alt="" /><span>NoLove<span className="brand-pdf">PDF</span></span></a>
       <div className="brand-badge"><span /> {t('badge')}</div>
       <div className="top-spacer" /><span className="top-privacy"><LockKeyhole size={13} /> {t('privacyHeader')}</span>
       <div className="language-switch" role="group" aria-label="Language / 语言">
