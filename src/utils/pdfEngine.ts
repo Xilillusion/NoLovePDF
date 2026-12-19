@@ -63,6 +63,7 @@ async function cachedPage(item: PageItem, sources: SourceFiles, resolution: numb
     await page.render({ canvasContext: context, viewport }).promise
     return canvas
   })()
+  if (resolution > 1.5) return rendering
   pageCache.set(key, rendering)
   rendering.catch(() => pageCache.delete(key))
   if (pageCache.size > CACHE_LIMIT) {
@@ -128,9 +129,11 @@ export async function renderSheet(sheet: Sheet, sources: SourceFiles, resolution
   ctx.fillRect(0, 0, canvas.width, canvas.height)
   for (const entry of layout.items) {
     const { item } = entry
-    // Use fixed rendering buckets so edits and previews reuse the same source bitmap.
-    const bucket = safeResolution <= 0.5 ? 0.4 : safeResolution <= 1 ? 1 : 1.5
-    const image = await cachedPage(item, sources, bucket)
+    // Use fixed rendering buckets for source bitmaps.
+    const bucket = safeResolution <= 0.5 ? 0.4 : safeResolution <= 1 ? 1 : safeResolution <= 1.5 ? 1.5 : 3
+    const viewport = entry.page.getViewport({ scale: 1 })
+    const sourceResolution = Math.min(bucket, 8192 / viewport.width, 8192 / viewport.height, Math.sqrt(32000000 / (viewport.width * viewport.height)))
+    const image = await cachedPage(item, sources, sourceResolution)
     const { crop } = item
     const x = entry.x * safeResolution
     const y = entry.y * safeResolution

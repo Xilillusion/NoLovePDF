@@ -32,7 +32,7 @@ In the repository's **Settings → Pages**, set the build and deployment source 
 - Select or drop multiple PDF, JPG, PNG, DOCX, XLSX, or PPTX files to add their pages in file order. Images and Office files are converted to PDF locally.
 - Office conversion is approximate: Word pagination and formatting can differ, Excel sheets are rendered as tables of cell values (without charts or formatting), and PowerPoint features such as animations, SmartArt, and some images may not appear. Converted Office pages are images, so their text is not selectable. Legacy DOC, XLS, and PPT files are not supported.
 - Drag a page to another page's edge to reorder it, or to the center of another single page to combine them side by side or top to bottom. Combined pages can be split apart.
-- Use the eye button for a high-resolution preview, or edit a page to rotate, zoom, and drag a crop area on the original. Each page in a combined layout can be edited separately.
+- Use the eye button for a preview. Zoom with the + and − controls, drag or use the arrow keys to move the page, and select the percentage to reset the view. Edit a page to rotate, zoom, and drag a crop area on the original. Each page in a combined layout can be edited separately.
 - Vector export preserves page content but not interactive objects such as annotations, form controls, or links. Compressed export rasterizes the preview as JPEG, so text is no longer selectable. Compressed size estimates are sampled and may differ from the final size.
 
 Files remain in the current page's memory; refreshing or closing the page clears the workbench. Encrypted or unsupported PDFs may not open or export; errors are displayed in the interface.

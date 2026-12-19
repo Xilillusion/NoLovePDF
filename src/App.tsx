@@ -12,7 +12,7 @@ import { exportPdf, formatSize, loadSource, newSheet } from './utils/pdfEngine'
 import { isSupportedFile, supportedFiles } from './utils/convertToPdf'
 import PageCard from './components/PageCard'
 import EditorModal from './components/EditorModal'
-import PreviewSidebar from './components/PreviewSidebar'
+import PreviewModal from './components/PreviewModal'
 import ExportBar from './components/ExportBar'
 
 type Hint = { id: string; position: 'center' | 'before' | 'after' }
@@ -212,10 +212,11 @@ export default function App() {
               </div>
             </SortableContext>
           </DndContext>
-        </div>{selected && <PreviewSidebar sheet={selected} sources={sources} index={sheets.indexOf(selected)} onClose={() => setPreviewId(null)} />}</div>
+        </div></div>
         <ExportBar sheets={sheets} sources={sources} mode={mode} setMode={setMode} quality={quality} setQuality={setQuality} exporting={exporting} progress={progress ? t('exporting', progress) : t('preparing')} onExport={download} />
       </>}
     </main>
+    {selected && <PreviewModal sheet={selected} sources={sources} onClose={() => setPreviewId(null)} />}
     {editing && <EditorModal sheet={editing} sources={sources} onClose={() => setEditingId(null)} onSave={sheet => { setSheets(previous => previous.map(entry => entry.id === sheet.id ? sheet : entry)); setEditingId(null) }} />}
     {draggingFiles && <div className="file-drop-overlay"><Upload size={30} /><strong>{t('dropToAdd')}</strong><span>{t('localOnly')}</span></div>}
   </div>
