@@ -9,6 +9,7 @@ import logo from '../no-love-pdf.ico'
 import { errorMessage, useI18n } from './i18n'
 import type { ExportMode, Sheet, SourceFile, SourceFiles } from './types'
 import { exportPdf, formatSize, loadSource, newSheet } from './utils/pdfEngine'
+import { isSupportedFile, supportedFiles } from './utils/convertToPdf'
 import PageCard from './components/PageCard'
 import EditorModal from './components/EditorModal'
 import PreviewSidebar from './components/PreviewSidebar'
@@ -54,7 +55,7 @@ export default function App() {
       const loaded: SourceFile[] = []
       const failures: DisplayError[] = []
       for (const file of files) {
-        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+        if (!isSupportedFile(file)) {
           failures.push({ kind: 'invalidFile', name: file.name })
           continue
         }
@@ -157,7 +158,7 @@ export default function App() {
       </div>
     </div></header>
     <main className="main-wrap">
-      <input ref={inputRef} type="file" accept=".pdf,application/pdf" multiple hidden onChange={event => { if (event.target.files) addFiles(event.target.files); event.target.value = '' }} />
+      <input ref={inputRef} type="file" accept={supportedFiles} multiple hidden onChange={event => { if (event.target.files) addFiles(event.target.files); event.target.value = '' }} />
       {errors.length > 0 && <div className="alert" role="alert"><span>{errors.map(error => {
         if (error.kind === 'invalidFile') return t('invalidFile', { name: error.name })
         if (error.kind === 'openFailed') return `${error.name}: ${errorMessage(error.error, 'openFailed', t)}`
@@ -207,7 +208,7 @@ export default function App() {
                 onDelete={() => { setSheets(previous => previous.filter(entry => entry.id !== sheet.id)); if (previewId === sheet.id) setPreviewId(null); setPending(null) }}
                 onSplit={() => split(sheet.id)} onCombine={combine} onCancelCombine={() => setPending(null)} />
               })}
-                <button className="add-card" onClick={() => inputRef.current?.click()}><span><Plus size={21} /></span><strong>{t('addPdf')}</strong><small>{t('addPages')}</small></button>
+                <button className="add-card" onClick={() => inputRef.current?.click()}><span><Plus size={21} /></span><strong>{loading ? t('openingPdf') : t('addPdf')}</strong><small>{t('addPages')}</small></button>
               </div>
             </SortableContext>
           </DndContext>

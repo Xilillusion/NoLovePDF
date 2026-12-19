@@ -4,6 +4,7 @@ import pdfWorker from 'pdfjs-dist/build/pdf.worker.mjs?url'
 import { degrees, PDFDocument } from 'pdf-lib'
 import type { ExportMode, PageItem, Sheet, SourceFile, SourceFiles } from '../types'
 import { AppError } from '../errors'
+import { toPdf } from './convertToPdf'
 
 GlobalWorkerOptions.workerSrc = pdfWorker
 
@@ -11,12 +12,12 @@ const pageCache = new Map<string, Promise<HTMLCanvasElement>>()
 const CACHE_LIMIT = 48
 
 export async function loadSource(file: File): Promise<SourceFile> {
-  const arrayBuffer = await file.arrayBuffer()
+  const arrayBuffer = await toPdf(file)
   const pdfDoc = await getDocument({ data: arrayBuffer.slice(0) }).promise
   return {
     id: crypto.randomUUID(),
     name: file.name,
-    size: file.size,
+    size: arrayBuffer.byteLength,
     pageCount: pdfDoc.numPages,
     arrayBuffer,
     pdfDoc,
