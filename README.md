@@ -1,10 +1,12 @@
 # NoLovePDF
 
+![Built with AI](https://img.shields.io/badge/Built%20with-100%25%20AI-1B7A7A?style=flat-square)
+
 No love, no ads, no uploads. Just a local PDF workbench.
 
 NoLovePDF runs entirely in your browser. Files, editing, previews, and exports stay on your device and are never uploaded.
 
-![Built with AI](https://img.shields.io/badge/Built%20with-100%25%20AI-1B7A7A?style=flat-square)
+> **Note:** This project was built 100% by AI (prompt-driven / vibe-coded). Human involvement was strictly limited to product design, prompts, UI feedback, and testing.
 
 ## Getting started
 
