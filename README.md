@@ -7,7 +7,6 @@ No love, no ads, no uploads. Just a local PDF workbench.
 NoLovePDF runs entirely in your browser. Files, editing, previews, and exports stay on your device and are never uploaded.
 
 > **Note:** Implementation was heavily AI-assisted (prompt-driven). Human involvement focused on:
-> - **Architecture:** Integrating workflows
 > - **UI/UX Design:** Defining interaction workflows and control behaviors
 > - **Iteration & QA:** Prompt engineering and end-to-end testing
 
