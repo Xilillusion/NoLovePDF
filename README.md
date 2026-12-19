@@ -4,6 +4,8 @@ No love, no ads, no uploads. Just a local PDF workbench.
 
 NoLovePDF runs entirely in your browser. Files, editing, previews, and exports stay on your device and are never uploaded.
 
+![Built with AI](https://img.shields.io/badge/Built%20with-100%25%20AI-1B7A7A?style=flat-square)
+
 ## Getting started
 
 Requires Node.js 20.19+ or 22.12+.
