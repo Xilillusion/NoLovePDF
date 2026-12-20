@@ -7,8 +7,8 @@ import { arrayMove, SortableContext, rectSortingStrategy } from '@dnd-kit/sortab
 import { FilePlus2, FileText, Layers2, LockKeyhole, Plus, Sparkles, Upload, X } from 'lucide-react'
 import logo from '../no-love-pdf.ico'
 import { errorMessage, useI18n } from './i18n'
-import type { ExportMode, Sheet, SourceFile, SourceFiles } from './types'
-import { exportPdf, formatSize, loadSource, newSheet } from './utils/pdfEngine'
+import type { ExportFormat, ExportMode, Sheet, SourceFile, SourceFiles } from './types'
+import { exportPdf, exportPng, formatSize, loadSource, newSheet } from './utils/pdfEngine'
 import { isSupportedFile, supportedFiles } from './utils/convertToPdf'
 import PageCard from './components/PageCard'
 import EditorModal from './components/EditorModal'
@@ -31,7 +31,7 @@ export default function App() {
   const [pending, setPending] = useState<{ source: string; target: string } | null>(null)
   const [mode, setMode] = useState<ExportMode>('vector')
   const [quality, setQuality] = useState(0.75)
-  const [exporting, setExporting] = useState(false)
+  const [exporting, setExporting] = useState<ExportFormat | null>(null)
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
   const [errors, setErrors] = useState<DisplayError[]>([])
   const [loading, setLoading] = useState(false)
@@ -128,28 +128,30 @@ export default function App() {
       ? sheet.items.map((item, index) => ({ id: index === 0 ? sheet.id : crypto.randomUUID(), layout: 'single' as const, items: [item] }))
       : [sheet]))
   }
-  async function download() {
-    setExporting(true)
+  async function download(format: ExportFormat) {
+    setExporting(format)
     setErrors([])
     setProgress(null)
     try {
-      const bytes = await exportPdf(sheets, sources, mode, quality, (done, total) => setProgress({ done, total }))
-      const blob = new Blob([Uint8Array.from(bytes).buffer], { type: 'application/pdf' })
+      const onProgress = (done: number, total: number) => setProgress({ done, total })
+      const blob = format === 'png'
+        ? await exportPng(sheets, sources, quality, onProgress)
+        : new Blob([Uint8Array.from(await exportPdf(sheets, sources, mode, quality, onProgress)).buffer], { type: 'application/pdf' })
       const url = URL.createObjectURL(blob)
       const anchor = document.createElement('a')
       anchor.href = url
-      anchor.download = 'NoLovePDF.pdf'
+      anchor.download = `NoLovePDF.${format === 'png' && sheets.length > 1 ? 'zip' : format}`
       anchor.click()
       window.setTimeout(() => URL.revokeObjectURL(url), 10000)
     } catch (err) {
       setErrors([{ kind: 'exportFailed', error: err }])
-    } finally { setExporting(false) }
+    } finally { setExporting(null) }
   }
   return <div className="app-shell" onDragOver={event => { if (event.dataTransfer.types.includes('Files')) { event.preventDefault(); setDraggingFiles(true) } }}
     onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDraggingFiles(false) }}
     onDrop={event => { if (event.dataTransfer.files.length) { event.preventDefault(); setDraggingFiles(false); addFiles(event.dataTransfer.files) } }}>
     <header className="topbar"><div className="topbar-inner">
-      <a className="brand" href={import.meta.env.BASE_URL} aria-label={t('home')}><img className="brand-icon" src={logo} alt="" /><span>NoLove<span className="brand-pdf">PDF</span></span></a>
+      <a className="brand" href={import.meta.env.BASE_URL} aria-label={t('home')}><span>No</span><img className="brand-icon" src={logo} alt="" /><span className="brand-pdf">PDF</span></a>
       <div className="brand-badge"><span /> {t('badge')}</div>
       <div className="top-spacer" /><span className="top-privacy"><LockKeyhole size={13} /> {t('privacyHeader')}</span>
       <div className="language-switch" role="group" aria-label="Language / 语言">

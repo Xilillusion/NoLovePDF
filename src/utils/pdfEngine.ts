@@ -2,6 +2,7 @@ import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist'
 import type { PDFPageProxy } from 'pdfjs-dist'
 import pdfWorker from 'pdfjs-dist/build/pdf.worker.mjs?url'
 import { degrees, PDFDocument } from 'pdf-lib'
+import JSZip from 'jszip'
 import type { ExportMode, PageItem, Sheet, SourceFile, SourceFiles } from '../types'
 import { AppError } from '../errors'
 import { toPdf } from './convertToPdf'
@@ -230,6 +231,29 @@ export async function exportPdf(
     await new Promise(resolve => setTimeout(resolve, 0))
   }
   return output.save()
+}
+
+export async function exportPng(
+  sheets: Sheet[], sources: SourceFiles, quality: number, onProgress: (done: number, total: number) => void,
+): Promise<Blob> {
+  const zip = sheets.length > 1 ? new JSZip() : null
+  let single: Blob | null = null
+  for (let i = 0; i < sheets.length; i++) {
+    const canvas = await renderSheet(sheets[i], sources, 2 * quality)
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(result => result ? resolve(result) : reject(new AppError('pngEncodingFailed')), 'image/png')
+    })
+    if (zip) {
+      zip.file(`page-${String(i + 1).padStart(String(sheets.length).length, '0')}.png`, await blob.arrayBuffer())
+    } else {
+      single = blob
+    }
+    onProgress(i + 1, sheets.length)
+    await new Promise(resolve => setTimeout(resolve, 0))
+  }
+  if (zip) return zip.generateAsync({ type: 'blob' })
+  if (!single) throw new AppError('invalidLayout')
+  return single
 }
 
 export function formatSize(bytes: number) {

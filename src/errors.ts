@@ -1,6 +1,7 @@
 export type AppErrorCode =
   | 'sourceMissing'
   | 'canvasUnavailable'
+  | 'pngEncodingFailed'
   | 'editorCanvasUnavailable'
   | 'invalidLayout'
   | 'invalidPageSize'

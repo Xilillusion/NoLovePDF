@@ -28,3 +28,4 @@ export interface SourceFile {
 
 export type SourceFiles = Record<string, SourceFile>
 export type ExportMode = 'vector' | 'compressed'
+export type ExportFormat = 'pdf' | 'png'

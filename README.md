@@ -34,5 +34,6 @@ In the repository's **Settings → Pages**, set the build and deployment source 
 - Drag a page to another page's edge to reorder it, or to the center of another single page to combine them side by side or top to bottom. Combined pages can be split apart.
 - Use the eye button for a preview. Zoom with the + and − controls, drag or use the arrow keys to move the page, and select the percentage to reset the view. Edit a page to rotate, zoom, and drag a crop area on the original. Each page in a combined layout can be edited separately.
 - Vector export preserves page content but not interactive objects such as annotations, form controls, or links. Compressed export rasterizes the preview as JPEG, so text is no longer selectable. Compressed size estimates are sampled and may differ from the final size.
+- PNG export renders each edited output page as an image. A single page downloads as a PNG; multiple pages download together in a ZIP archive. The quality slider controls PNG resolution (10–100% of twice the PDF page dimensions, subject to browser canvas limits) and compressed PDF quality; vector PDF export is unaffected. PNG images use a white background.
 
 Files remain in the current page's memory; refreshing or closing the page clears the workbench. Encrypted or unsupported PDFs may not open or export; errors are displayed in the interface.
