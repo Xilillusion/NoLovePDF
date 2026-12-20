@@ -12,6 +12,10 @@ NoLovePDF runs entirely in your browser. Files, editing, previews, and exports s
 
 ## Getting started
 
+Visit https://nolovepdf.pages.dev/
+
+## Run locally
+
 Requires Node.js 20.19+ or 22.12+.
 
 ```bash
@@ -20,12 +24,6 @@ npm run dev
 ```
 
 Open the local address shown in the terminal. Run `npm run build` to type-check and create a production build.
-
-The interface defaults to English. Use **EN / 中文** in the top-right corner to switch languages.
-
-## GitHub Pages
-
-In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. Push to the default branch to build and deploy the site, or run the **Deploy to GitHub Pages** workflow manually from the Actions tab. The Pages URL appears in the deployment and repository settings.
 
 ## Using the workbench
 
